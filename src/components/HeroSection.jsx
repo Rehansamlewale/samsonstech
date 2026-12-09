@@ -6,53 +6,54 @@ import ParticleField from './ParticleField';
 
 export default function HeroSection({ introDone, onReplayIntro }) {
   const heroRef = useRef(null);
+  const spotRef = useRef(null);
+  const rafRef = useRef(0);
 
   function handlePointerMove(e) {
-    const el = heroRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 100;
-    const y = ((e.clientY - rect.top) / rect.height) * 100;
-    el.style.setProperty('--mx', `${x.toFixed(1)}%`);
-    el.style.setProperty('--my', `${y.toFixed(1)}%`);
+    const hero = heroRef.current;
+    const spot = spotRef.current;
+    if (!hero || !spot || rafRef.current) return;
+
+    const clientX = e.clientX;
+    const clientY = e.clientY;
+    rafRef.current = requestAnimationFrame(() => {
+      rafRef.current = 0;
+      const rect = hero.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      spot.style.transform = `translate3d(${x - 260}px, ${y - 260}px, 0)`;
+    });
   }
 
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: { staggerChildren: 0.09, delayChildren: introDone ? 0.05 : 0.2 },
+      transition: { staggerChildren: 0.07, delayChildren: introDone ? 0.02 : 0.15 },
     },
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 24 },
+    hidden: { opacity: 0, y: 18 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+      transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
     },
   };
 
   return (
-    <section
-      id="top"
-      ref={heroRef}
-      className="twh-hero"
-      onMouseMove={handlePointerMove}
-    >
-      {/* Layered Background: Glow Orbs + Dot Grid + Live Particle Network + Spotlight */}
+    <section id="top" ref={heroRef} className="twh-hero" onMouseMove={handlePointerMove}>
       <div className="twh-bg" aria-hidden="true">
         <i />
         <i />
       </div>
       <div className="twh-grid-bg" aria-hidden="true" />
       <ParticleField />
-      <div className="twh-spot" aria-hidden="true" />
+      <div ref={spotRef} className="twh-spot" aria-hidden="true" />
       <div className="twh-fade" aria-hidden="true" />
 
       <div className="twh-wrap">
-        {/* Top Sub-Header Strip */}
         <div className="twh-top">
           <p className="twh-eyebrow">
             <span className="twh-dot" aria-hidden="true" />
@@ -66,7 +67,6 @@ export default function HeroSection({ introDone, onReplayIntro }) {
           </div>
         </div>
 
-        {/* Main 2-Column Hero Grid */}
         <div className="twh-grid">
           <motion.div
             className="twh-copy"
@@ -104,14 +104,12 @@ export default function HeroSection({ introDone, onReplayIntro }) {
             </motion.div>
           </motion.div>
 
-          {/* Right Side Visual Composition (Browser Mockup + Animated Performance Cards) */}
           <motion.div
             className="twh-visual"
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
-            animate={introDone ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.95, y: 20 }}
-            transition={{ duration: 0.75, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, y: 16 }}
+            animate={introDone ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+            transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
           >
-            {/* Browser Mockup with Auto-Scrolling Preview */}
             <div className="twh-browser">
               <div className="twh-bar">
                 <i />
@@ -139,9 +137,18 @@ export default function HeroSection({ introDone, onReplayIntro }) {
                         </div>
                       </div>
                       <div className="twh-p-cards">
-                        <i />
-                        <i />
-                        <i />
+                        <div className="twh-mini-stat">
+                          <small>Uptime SLA</small>
+                          <strong>99.98%</strong>
+                        </div>
+                        <div className="twh-mini-stat">
+                          <small>Ownership</small>
+                          <strong>100% IP</strong>
+                        </div>
+                        <div className="twh-mini-stat">
+                          <small>Support</small>
+                          <strong>Lifetime &infin;</strong>
+                        </div>
                       </div>
                       <div className="twh-p-lines">
                         <i />
@@ -154,7 +161,6 @@ export default function HeroSection({ introDone, onReplayIntro }) {
               </div>
             </div>
 
-            {/* Floating Card 1: Animated Performance / Ranking Climb */}
             <div className="twh-card twh-serp">
               <div className="twh-card-h">
                 <Zap size={14} />
@@ -176,7 +182,6 @@ export default function HeroSection({ introDone, onReplayIntro }) {
               </div>
             </div>
 
-            {/* Floating Card 2: Self-Drawing Efficiency Growth Chart */}
             <div className="twh-card twh-chart">
               <div className="twh-card-h">
                 <TrendingUp size={14} />
@@ -193,16 +198,12 @@ export default function HeroSection({ introDone, onReplayIntro }) {
                   className="ar"
                   d="M0 62 C35 58, 60 44, 95 40 C130 36, 155 20, 212 8 L212 70 L0 70 Z"
                 />
-                <path
-                  className="ln"
-                  d="M0 62 C35 58, 60 44, 95 40 C130 36, 155 20, 212 8"
-                />
+                <path className="ln" d="M0 62 C35 58, 60 44, 95 40 C130 36, 155 20, 212 8" />
                 <circle className="pt" cx="212" cy="8" r="4.5" />
               </svg>
               <span className="twh-trend">+340% Faster Workflows</span>
             </div>
 
-            {/* Floating Card 3: Live Deployment Toast */}
             <div className="twh-card twh-toast">
               <span className="twh-tick">
                 <Check size={15} />

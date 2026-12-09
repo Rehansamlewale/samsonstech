@@ -20,11 +20,18 @@ export default function SplashScreen({ visible, onComplete }) {
 
   const activeSource = isMobile ? mobileSplashVideo : webSplashVideo;
 
+  function finishIntro() {
+    if (videoRef.current) {
+      videoRef.current.pause();
+    }
+    onComplete();
+  }
+
   useEffect(() => {
     function handleResize() {
       setIsMobile(detectMobileViewport());
     }
-    window.addEventListener('resize', handleResize);
+    window.addEventListener('resize', handleResize, { passive: true });
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
@@ -35,7 +42,7 @@ export default function SplashScreen({ visible, onComplete }) {
     setProgress(0);
 
     const video = videoRef.current;
-    let fallbackTimer = setTimeout(onComplete, 11500);
+    let fallbackTimer = setTimeout(finishIntro, 11000);
 
     if (video) {
       video.currentTime = 0;
@@ -44,14 +51,14 @@ export default function SplashScreen({ visible, onComplete }) {
       if (playPromise && typeof playPromise.catch === 'function') {
         playPromise.catch(() => {
           clearTimeout(fallbackTimer);
-          fallbackTimer = setTimeout(onComplete, 2200);
+          fallbackTimer = setTimeout(finishIntro, 2000);
         });
       }
     }
 
     function onKeyDown(e) {
       if (e.key === 'Escape') {
-        onComplete();
+        finishIntro();
       }
     }
 
@@ -62,7 +69,7 @@ export default function SplashScreen({ visible, onComplete }) {
       window.removeEventListener('keydown', onKeyDown);
       document.body.classList.remove('splash-active');
     };
-  }, [visible, activeSource, onComplete]);
+  }, [visible, activeSource]);
 
   function toggleSound() {
     const nextMuted = !isMuted;
@@ -90,8 +97,8 @@ export default function SplashScreen({ visible, onComplete }) {
           aria-label="Samsonstech Intro"
           initial={{ opacity: 1 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0, scale: 1.04, filter: 'blur(8px)' }}
-          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="splash-media-shell">
             <video
@@ -107,19 +114,14 @@ export default function SplashScreen({ visible, onComplete }) {
               onTimeUpdate={handleTimeUpdate}
               onEnded={() => {
                 setProgress(100);
-                setTimeout(onComplete, 260);
+                setTimeout(finishIntro, 180);
               }}
-              onError={() => setTimeout(onComplete, 500)}
+              onError={() => setTimeout(finishIntro, 400)}
             />
             <div className="splash-vignette" aria-hidden="true" />
           </div>
 
-          <motion.div
-            className="splash-controls"
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.5 }}
-          >
+          <div className="splash-controls">
             <div className="splash-status">
               <span className="splash-pulse" />
               <span>
@@ -141,13 +143,13 @@ export default function SplashScreen({ visible, onComplete }) {
               <button
                 type="button"
                 className="splash-btn splash-btn-primary"
-                onClick={onComplete}
+                onClick={finishIntro}
               >
                 <span>Skip Intro</span>
                 <ChevronRight size={16} />
               </button>
             </div>
-          </motion.div>
+          </div>
 
           <div className="splash-progress-track" aria-hidden="true">
             <div className="splash-progress-bar" style={{ width: `${progress.toFixed(1)}%` }} />

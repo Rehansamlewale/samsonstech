@@ -11,11 +11,12 @@ export default function Navbar({ onReplayIntro }) {
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
 
   const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 150, damping: 24, restDelta: 0.001 });
+  const scaleX = useSpring(scrollYProgress, { stiffness: 200, damping: 30, restDelta: 0.002 });
 
   useEffect(() => {
     function onScroll() {
-      setScrolled(window.scrollY > 24);
+      const next = window.scrollY > 24;
+      setScrolled((prev) => (prev === next ? prev : next));
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -42,10 +43,7 @@ export default function Navbar({ onReplayIntro }) {
         <nav className="tw-nav-links" aria-label="Main navigation">
           <a href="#pillars">Our Pillars</a>
 
-          <div
-            className="tw-nav-mega-trigger"
-            onMouseEnter={() => setMegaOpen(true)}
-          >
+          <div className="tw-nav-mega-trigger" onMouseEnter={() => setMegaOpen(true)}>
             <button
               type="button"
               className="tw-nav-btn"
@@ -92,15 +90,14 @@ export default function Navbar({ onReplayIntro }) {
         </div>
       </div>
 
-      {/* Desktop Mega-Menu Dropdown */}
       <AnimatePresence>
         {megaOpen && (
           <motion.div
             className="tw-mega-menu"
-            initial={{ opacity: 0, y: -8 }}
+            initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="tw-container tw-mega-grid">
               {NAV_SERVICES.map((srv) => (
@@ -122,7 +119,6 @@ export default function Navbar({ onReplayIntro }) {
         )}
       </AnimatePresence>
 
-      {/* Mobile Full Drawer */}
       <AnimatePresence>
         {drawerOpen && (
           <motion.div
@@ -130,7 +126,7 @@ export default function Navbar({ onReplayIntro }) {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
           >
             <a href="#pillars" onClick={() => setDrawerOpen(false)}>
               Our Pillars
@@ -146,11 +142,7 @@ export default function Navbar({ onReplayIntro }) {
             {mobileServicesOpen && (
               <div className="tw-mobile-sublist">
                 {NAV_SERVICES.map((srv) => (
-                  <a
-                    key={srv.num}
-                    href={srv.href}
-                    onClick={() => setDrawerOpen(false)}
-                  >
+                  <a key={srv.num} href={srv.href} onClick={() => setDrawerOpen(false)}>
                     <span>{srv.num}</span> {srv.title}
                   </a>
                 ))}
@@ -184,11 +176,7 @@ export default function Navbar({ onReplayIntro }) {
                 <Play size={15} />
                 <span>Replay Mobile Intro</span>
               </button>
-              <a
-                href="#contact"
-                className="tw-btn-cta-sm"
-                onClick={() => setDrawerOpen(false)}
-              >
+              <a href="#contact" className="tw-btn-cta-sm" onClick={() => setDrawerOpen(false)}>
                 <span>Get a Free Quote</span>
                 <ArrowRight size={15} />
               </a>
