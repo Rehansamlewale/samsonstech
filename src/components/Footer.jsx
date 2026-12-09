@@ -46,7 +46,7 @@ export default function Footer({ onReplayIntro }) {
           </button>
           <a href="#faq">Questions Answered</a>
           <a href="#contact">Get a Free Quote</a>
-          <a href="mailto:hello@samsonstech.com">hello@samsonstech.com</a>
+          <a href="mailto:info@samsonstech.com">info@samsonstech.com</a>
         </div>
       </div>
 

@@ -67,8 +67,8 @@ export default function ContactSection() {
         </motion.div>
 
         <div className="twcf-cta-actions">
-          <a href="mailto:hello@samsonstech.com" className="twh-btn is-primary">
-            <span>hello@samsonstech.com</span>
+          <a href="mailto:info@samsonstech.com" className="twh-btn is-primary">
+            <span>info@samsonstech.com</span>
             <span className="twh-arr">
               <ArrowRight size={14} />
             </span>
