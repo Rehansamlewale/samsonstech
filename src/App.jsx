@@ -1,16 +1,20 @@
 import React, { useCallback, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
-import ParticleField from './components/ParticleField';
 import SplashScreen from './components/SplashScreen';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
+import TrustStrip from './components/TrustStrip';
 import PillarsSection from './components/PillarsSection';
 import SolutionsSection from './components/SolutionsSection';
 import ProcessSection from './components/ProcessSection';
+import WordMarqueeSection from './components/WordMarqueeSection';
+import WhyChooseSection from './components/WhyChooseSection';
 import IndustriesSection from './components/IndustriesSection';
-import TechStackSection from './components/TechStackSection';
+import TestimonialsSection from './components/TestimonialsSection';
+import FaqSection from './components/FaqSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
+import FloatingActions from './components/FloatingActions';
 
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
@@ -28,23 +32,24 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <SplashScreen visible={showSplash} onComplete={handleSplashComplete} />
 
-      <ParticleField />
-      <div className="ambient-glow ambient-glow-top" aria-hidden="true" />
-      <div className="ambient-glow ambient-glow-mid" aria-hidden="true" />
-
       <Navbar onReplayIntro={handleReplayIntro} />
 
-      <main id="top">
-        <HeroSection introDone={!showSplash} />
+      <main>
+        <HeroSection introDone={!showSplash} onReplayIntro={handleReplayIntro} />
+        <TrustStrip />
         <PillarsSection />
         <SolutionsSection />
         <ProcessSection />
+        <WordMarqueeSection />
+        <WhyChooseSection />
         <IndustriesSection />
-        <TechStackSection />
+        <TestimonialsSection />
+        <FaqSection />
         <ContactSection />
       </main>
 
       <Footer onReplayIntro={handleReplayIntro} />
+      <FloatingActions onReplayIntro={handleReplayIntro} />
     </MotionConfig>
   );
 }

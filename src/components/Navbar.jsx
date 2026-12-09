@@ -1,22 +1,17 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
-import { Play, Menu, X } from 'lucide-react';
+import { ArrowRight, ChevronDown, Menu, Play, X } from 'lucide-react';
 import logoImg from '../../images and video/Samsonstech_logo_only.png';
-
-const NAV_LINKS = [
-  { href: '#pillars', label: 'Our Pillars' },
-  { href: '#solutions', label: 'Solutions' },
-  { href: '#process', label: 'Process' },
-  { href: '#industries', label: 'Industries' },
-  { href: '#tech-stack', label: 'Tech Stack' },
-  { href: '#contact', label: 'Contact' },
-];
+import { NAV_SERVICES } from '../data/landingData';
 
 export default function Navbar({ onReplayIntro }) {
   const [scrolled, setScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [megaOpen, setMegaOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+
   const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 24, restDelta: 0.001 });
+  const scaleX = useSpring(scrollYProgress, { stiffness: 150, damping: 24, restDelta: 0.001 });
 
   useEffect(() => {
     function onScroll() {
@@ -27,44 +22,67 @@ export default function Navbar({ onReplayIntro }) {
   }, []);
 
   return (
-    <header className={`navbar ${scrolled ? 'scrolled' : ''}`}>
+    <header
+      className={`tw-navbar ${scrolled ? 'is-scrolled' : ''}`}
+      onMouseLeave={() => setMegaOpen(false)}
+    >
       <motion.div className="scroll-progress-bar" style={{ scaleX }} aria-hidden="true" />
 
-      <div className="container navbar-inner">
-        <a href="#top" className="brand-link" aria-label="Samsonstech Home">
-          <span className="brand-logo-wrap">
-            <img src={logoImg} alt="Samsonstech emblem" className="brand-logo-img" />
+      <div className="tw-container tw-nav-inner">
+        <a href="#top" className="tw-brand" aria-label="Samsonstech Home">
+          <span className="tw-brand-logo">
+            <img src={logoImg} alt="Samsonstech logo" />
           </span>
-          <span className="brand-wordmark">
+          <span className="tw-brand-wordmark">
             <span className="word-samson">Samson</span>
             <span className="word-tech">stech</span>
           </span>
         </a>
 
-        <nav className="nav-links" aria-label="Main navigation">
-          {NAV_LINKS.map((item) => (
-            <a key={item.href} href={item.href}>
-              {item.label}
-            </a>
-          ))}
+        <nav className="tw-nav-links" aria-label="Main navigation">
+          <a href="#pillars">Our Pillars</a>
+
+          <div
+            className="tw-nav-mega-trigger"
+            onMouseEnter={() => setMegaOpen(true)}
+          >
+            <button
+              type="button"
+              className="tw-nav-btn"
+              aria-expanded={megaOpen}
+              onClick={() => setMegaOpen((prev) => !prev)}
+            >
+              <span>Services</span>
+              <ChevronDown size={15} className={megaOpen ? 'rot-180' : ''} />
+            </button>
+          </div>
+
+          <a href="#process">How We Work</a>
+          <a href="#why-us">Why Us</a>
+          <a href="#industries">Industries</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Contact</a>
         </nav>
 
-        <div className="nav-actions">
+        <div className="tw-nav-actions">
           <button
             type="button"
-            className="btn btn-ghost btn-sm"
+            className="tw-btn-ghost-sm"
             onClick={onReplayIntro}
             title="Replay splashscreen intro"
           >
-            <Play size={15} />
+            <Play size={14} />
             <span>Replay Intro</span>
           </button>
-          <a href="#contact" className="btn btn-primary btn-sm">
-            Start a Project
+
+          <a href="#contact" className="tw-btn-cta-sm">
+            <span>Get a Free Quote</span>
+            <ArrowRight size={15} />
           </a>
+
           <button
             type="button"
-            className="mobile-menu-toggle"
+            className="tw-menu-toggle"
             aria-label={drawerOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={drawerOpen}
             onClick={() => setDrawerOpen((prev) => !prev)}
@@ -74,43 +92,105 @@ export default function Navbar({ onReplayIntro }) {
         </div>
       </div>
 
+      {/* Desktop Mega-Menu Dropdown */}
+      <AnimatePresence>
+        {megaOpen && (
+          <motion.div
+            className="tw-mega-menu"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="tw-container tw-mega-grid">
+              {NAV_SERVICES.map((srv) => (
+                <a
+                  key={srv.num}
+                  href={srv.href}
+                  className="tw-mega-item"
+                  onClick={() => setMegaOpen(false)}
+                >
+                  <span className="tw-mega-num">{srv.num}</span>
+                  <div>
+                    <strong>{srv.title}</strong>
+                    <small>{srv.desc}</small>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Mobile Full Drawer */}
       <AnimatePresence>
         {drawerOpen && (
           <motion.div
-            className="mobile-drawer"
+            className="tw-mobile-drawer"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
           >
-            {NAV_LINKS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="mobile-nav-link"
-                onClick={() => setDrawerOpen(false)}
-              >
-                {item.label}
-              </a>
-            ))}
-            <div className="mobile-drawer-actions">
+            <a href="#pillars" onClick={() => setDrawerOpen(false)}>
+              Our Pillars
+            </a>
+            <button
+              type="button"
+              className="tw-mobile-sub-toggle"
+              onClick={() => setMobileServicesOpen((prev) => !prev)}
+            >
+              <span>Services</span>
+              <ChevronDown size={16} className={mobileServicesOpen ? 'rot-180' : ''} />
+            </button>
+            {mobileServicesOpen && (
+              <div className="tw-mobile-sublist">
+                {NAV_SERVICES.map((srv) => (
+                  <a
+                    key={srv.num}
+                    href={srv.href}
+                    onClick={() => setDrawerOpen(false)}
+                  >
+                    <span>{srv.num}</span> {srv.title}
+                  </a>
+                ))}
+              </div>
+            )}
+            <a href="#process" onClick={() => setDrawerOpen(false)}>
+              How We Work
+            </a>
+            <a href="#why-us" onClick={() => setDrawerOpen(false)}>
+              Why Us
+            </a>
+            <a href="#industries" onClick={() => setDrawerOpen(false)}>
+              Industries
+            </a>
+            <a href="#faq" onClick={() => setDrawerOpen(false)}>
+              FAQ
+            </a>
+            <a href="#contact" onClick={() => setDrawerOpen(false)}>
+              Contact
+            </a>
+
+            <div className="tw-mobile-drawer-btns">
               <button
                 type="button"
-                className="btn btn-ghost"
+                className="tw-btn-ghost-sm"
                 onClick={() => {
                   setDrawerOpen(false);
                   onReplayIntro();
                 }}
               >
-                <Play size={16} />
-                <span>Replay Intro</span>
+                <Play size={15} />
+                <span>Replay Mobile Intro</span>
               </button>
               <a
                 href="#contact"
-                className="btn btn-primary"
+                className="tw-btn-cta-sm"
                 onClick={() => setDrawerOpen(false)}
               >
-                Book Free Consultation
+                <span>Get a Free Quote</span>
+                <ArrowRight size={15} />
               </a>
             </div>
           </motion.div>
