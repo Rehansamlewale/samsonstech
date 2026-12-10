@@ -5,7 +5,8 @@ export default defineConfig({
   plugins: [react()],
   assetsInclude: ['**/*.mp4', '**/*.png'],
   server: {
-    port: 5173,
+    port: 5180,
+    host: true,
     open: false,
   },
 });

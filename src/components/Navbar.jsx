@@ -58,6 +58,7 @@ export default function Navbar({ onReplayIntro }) {
           <a href="#process">How We Work</a>
           <a href="#why-us">Why Us</a>
           <a href="#industries">Industries</a>
+          <a href="#guides">Guides</a>
           <a href="#faq">FAQ</a>
           <a href="#contact">Contact</a>
         </nav>
@@ -76,6 +77,10 @@ export default function Navbar({ onReplayIntro }) {
           <a href="#contact" className="tw-btn-cta-sm">
             <span>Get a Free Quote</span>
             <ArrowRight size={15} />
+          </a>
+
+          <a href="#contact" className="tw-mobile-header-cta">
+            Quote
           </a>
 
           <button
@@ -156,6 +161,9 @@ export default function Navbar({ onReplayIntro }) {
             </a>
             <a href="#industries" onClick={() => setDrawerOpen(false)}>
               Industries
+            </a>
+            <a href="#guides" onClick={() => setDrawerOpen(false)}>
+              Buyer Guides
             </a>
             <a href="#faq" onClick={() => setDrawerOpen(false)}>
               FAQ

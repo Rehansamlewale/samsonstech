@@ -82,50 +82,56 @@ export const PILLARS = [
 export const SERVICES_MATRIX = [
   {
     num: '01',
-    title: 'Custom Web & SaaS Platforms',
+    title: 'Custom Web & SaaS Platform Development',
     tag: 'Most Requested',
+    idealFor: 'Startups, B2B SaaS & Client Portals',
     description:
-      'Purpose-built multi-tenant web applications, client portals, and real-time analytics dashboards designed mobile-first, blazing fast, and completely free of template limitations.',
+      'Purpose-built multi-tenant web applications, customer portals, and real-time analytics dashboards engineered with React, Next.js, and Node.js — fast, accessible, and free of template bloat.',
     links: ['Multi-Tenant SaaS', 'Client Portals', 'Executive Dashboards'],
   },
   {
     num: '02',
-    title: 'Enterprise ERP, CRM & Internal Tools',
+    title: 'Bespoke Enterprise ERP, CRM & Internal Tools',
     tag: 'Operations Core',
+    idealFor: 'Mid-Size & Enterprise Operations Teams',
     description:
-      'Replace fragmented spreadsheets and rigid legacy software with unified internal suites covering inventory, invoicing, approvals, HR, dispatch, and real-time KPIs.',
+      'Replace fragmented spreadsheets and expensive per-seat tools with custom ERP and CRM software covering inventory, invoicing, approvals, HR, dispatch, and live KPIs.',
     links: ['Custom ERP Suites', 'CRM & Sales Ops', 'Billing Automation'],
   },
   {
     num: '03',
-    title: 'iOS & Android Mobile Applications',
+    title: 'Enterprise iOS & Android Mobile App Development',
     tag: 'Mobile Engineering',
+    idealFor: 'Consumer Brands, Field Teams & Logistics Fleets',
     description:
-      'Intuitive consumer and field-operations mobile apps built with Flutter, React Native, Swift, or Kotlin featuring offline sync, biometric login, GPS, and QR/NFC workflows.',
+      'Intuitive mobile apps built with Flutter, React Native, Swift, or Kotlin featuring offline-first sync, biometric login, GPS tracking, and QR/NFC workflows.',
     links: ['Cross-Platform Apps', 'Field & Fleet Apps', 'App Store Ops'],
   },
   {
     num: '04',
-    title: 'AI Agents & Workflow Automation',
+    title: 'Private AI Copilots & Workflow Automation',
     tag: 'Applied AI',
+    idealFor: 'Teams Automating Support, Docs & Ops',
     description:
-      'Embed practical intelligence into your business: private RAG knowledge assistants over company docs, automated invoice/PDF extraction, and smart routing pipelines.',
+      'Embed practical intelligence into your software: private RAG knowledge assistants over company documents, automated invoice/PDF OCR, and zero-leakage enterprise AI pipelines.',
     links: ['Private RAG Assistants', 'Document OCR', 'Automated Pipelines'],
   },
   {
     num: '05',
-    title: 'Cloud Architecture & DevOps',
+    title: 'Cloud Architecture, DevOps & Global Scaling',
     tag: '99.98% Uptime',
+    idealFor: 'High-Traffic & Multi-Region Products',
     description:
-      'Resilient AWS, Azure, and GCP environments backed by Infrastructure-as-Code, zero-downtime CI/CD deployments, container orchestration, and cost optimization.',
+      'Resilient AWS, Azure, and GCP environments backed by Infrastructure-as-Code, zero-downtime CI/CD deployments, Kubernetes orchestration, and multi-region failover.',
     links: ['AWS / Azure / GCP', 'Docker & Kubernetes', 'CI/CD & Security'],
   },
   {
     num: '06',
-    title: 'API Engineering & Legacy Modernization',
+    title: 'API Engineering & Legacy System Modernization',
     tag: 'Integration',
+    idealFor: 'Businesses Upgrading Aging Software',
     description:
-      'Connect payment rails, banking APIs, warehouses, and third-party tools through documented REST/GraphQL gateways, or modernize aging monoliths without halting business.',
+      'Connect payment gateways, accounting systems, ERPs, and third-party tools through documented REST/GraphQL APIs, or modernize aging monoliths without halting daily operations.',
     links: ['REST & GraphQL APIs', 'Payment Gateways', 'Legacy Migration'],
   },
 ];
@@ -163,7 +169,7 @@ export const MARQUEE_WORDS = [
   'SAAS PLATFORMS',
   'MOBILE APPS',
   'AI AUTOMATION',
-  'CLOUD NATIVE',
+  'GLOBAL DELIVERY',
   '100% IP OWNERSHIP',
   'TOGETHER FOR A LIFETIME ∞',
 ];
@@ -199,6 +205,64 @@ export const WHY_CHOOSE = [
     title: 'Lifetime Support After Launch ∞',
     desc: 'We never disappear after handoff. Proactive monitoring, security patches, and rapid feature iterations keep your software ahead.',
   },
+];
+
+export const BUYER_GUIDES = [
+  {
+    id: 'custom-vs-saas',
+    tag: 'ARCHITECTURE GUIDE',
+    question: 'Custom Software vs. Off-the-Shelf SaaS: Which Should Your Business Choose?',
+    summary:
+      'Choose custom software when recurring per-seat SaaS costs outpace growth, staff rely on manual spreadsheet workarounds, or your competitive edge depends on proprietary workflows.',
+    takeaways: [
+      'Zero recurring per-user license tax as headcount scales',
+      'Direct API integration with accounting, banking & logistics tools',
+      'Full intellectual property ownership that increases company valuation',
+    ],
+  },
+  {
+    id: 'erp-timeline',
+    tag: 'PLANNING & ROI',
+    question: 'How Long Does Custom ERP, CRM, or SaaS Development Take?',
+    summary:
+      'Focused MVPs and internal operational portals typically launch in 4–8 weeks, while full enterprise ERP/CRM suites roll out in phased 2-week agile sprints so teams adopt core modules early.',
+    takeaways: [
+      'Week 1–2: Architecture blueprint, database schema & clickable UI prototype',
+      'Week 3–6: Core workflows shipped to live staging for team validation',
+      'Post-Launch: Continuous sprint iterations under Lifetime Support ∞',
+    ],
+  },
+  {
+    id: 'private-ai',
+    tag: 'AI & AUTOMATION',
+    question: 'How Can Businesses Use Private AI Copilots Without Leaking Company Data?',
+    summary:
+      'Samsonstech deploys private Retrieval-Augmented Generation (RAG) and workflow automation inside isolated cloud VPCs — your documents never train public AI models.',
+    takeaways: [
+      'Role-based document access so employees only query authorized records',
+      'Automated invoice OCR, ticket triage & executive summary pipelines',
+      'Auditable citations pointing directly to source SOPs, PDFs & ERP records',
+    ],
+  },
+  {
+    id: 'legacy-modernization',
+    tag: 'MODERNIZATION',
+    question: 'How Do You Modernize Legacy Software Without Halting Daily Operations?',
+    summary:
+      'Instead of risky overnight rewrites, we use the strangler-fig pattern — wrapping aging systems with modern REST/GraphQL APIs and migrating one module at a time with zero downtime.',
+    takeaways: [
+      'Bi-directional data sync keeps old and new modules aligned during rollout',
+      'Up to 3× faster page speed and mobile accessibility for field teams',
+      'Preserves historical audit logs, customer records & compliance trails',
+    ],
+  },
+];
+
+export const GLOBAL_REGIONS = [
+  { region: 'North America', focus: 'SaaS, FinTech & Healthcare Compliance' },
+  { region: 'UK & Europe', focus: 'GDPR-Aligned Enterprise & B2B Platforms' },
+  { region: 'Middle East', focus: 'Logistics, Real Estate & Multi-Currency ERP' },
+  { region: 'Asia-Pacific', focus: 'High-Scale Commerce, Mobile & AI Ops' },
 ];
 
 export const INDUSTRIES = {
@@ -306,30 +370,30 @@ export const TESTIMONIALS = [
 export const FAQS = [
   {
     q: 'How is custom software from Samsonstech different from off-the-shelf SaaS or templates?',
-    a: 'Off-the-shelf tools force your staff to change how they work and pile up per-seat monthly fees. We build software specifically around your business logic, integrate directly with your existing tools, and hand over 100% source code & IP ownership.',
+    a: 'Off-the-shelf tools force your staff to adapt to rigid workflows and accumulate recurring per-seat monthly fees. Samsonstech builds software specifically around your business logic, integrates directly with your existing tools, and hands over 100% source code & IP ownership.',
   },
   {
     q: 'How long does it take to build a custom web platform or mobile app?',
-    a: 'Focused MVPs and internal portals typically launch in 4 to 8 weeks, while full multi-module ERP/SaaS platforms roll out in phased 2-week agile sprints so you start using core features early.',
+    a: 'Focused MVPs and internal portals typically launch in 4 to 8 weeks, while full multi-module ERP/SaaS platforms roll out in phased 2-week agile sprints so your team adopts core features early.',
   },
   {
     q: 'Do we get full ownership of the source code and cloud infrastructure?',
-    a: 'Yes, 100%. All repositories, database schemas, designs, and cloud accounts belong exclusively to your company. You are never locked into proprietary agency hosting.',
+    a: 'Yes, 100%. All Git repositories, database schemas, UI designs, and cloud accounts belong exclusively to your company. You are never locked into proprietary agency hosting.',
   },
   {
     q: 'What does "Together for a Lifetime" support actually include?',
-    a: 'After launch, we offer SLA-backed monitoring, security & dependency updates, performance tuning, cloud cost optimization, and dedicated engineering hours whenever you want new features added.',
+    a: 'After launch, we provide SLA-backed uptime monitoring, security & dependency updates, performance tuning, cloud cost optimization, and dedicated engineering hours whenever you want new features shipped.',
   },
   {
     q: 'Can you integrate with our existing ERP, accounting, payment gateway, or legacy database?',
-    a: 'Yes. We regularly build secure REST/GraphQL connectors and migration bridges for SAP, Tally, Zoho, QuickBooks, Stripe, Razorpay, banking APIs, and on-premise SQL databases.',
+    a: 'Yes. We regularly build secure REST and GraphQL connectors and zero-downtime migration bridges for SAP, Tally, Zoho, QuickBooks, Stripe, Razorpay, banking APIs, and legacy SQL databases.',
   },
   {
-    q: 'How do you protect our business idea and sensitive data?',
-    a: 'Every engagement begins with a mutual NDA. We enforce role-based access control, encrypted data at rest and in transit, private VPC deployments, and isolated staging environments.',
+    q: 'How do you protect our business idea, AI workflows, and sensitive data?',
+    a: 'Every engagement begins with a mutual NDA. We enforce role-based access control, encryption at rest and in transit, private VPC deployments for AI/RAG pipelines, and isolated staging environments.',
   },
   {
-    q: 'What engagement and pricing models do you offer?',
-    a: 'We support Fixed-Scope Milestones (ideal when requirements are clearly defined), Dedicated Engineering Pods (monthly agile teams), and Ongoing Lifetime Support Retainers.',
+    q: 'Does Samsonstech work with international businesses outside one region?',
+    a: 'Yes. Our engineering pods collaborate globally across North America, UK & Europe, the Middle East, and Asia-Pacific with overlapping sprint hours and compliance-ready architectures.',
   },
 ];

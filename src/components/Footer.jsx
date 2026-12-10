@@ -21,6 +21,12 @@ export default function Footer({ onReplayIntro }) {
             Custom-built software solutions engineered with clarity, speed, and reliability &mdash;{' '}
             <strong>Together for a Lifetime &infin;</strong>.
           </p>
+          <div className="tw-footer-socials" aria-label="Samsonstech social and authority channels">
+            <a href="#contact" aria-label="Samsonstech LinkedIn">LinkedIn</a>
+            <a href="#contact" aria-label="Samsonstech YouTube">YouTube</a>
+            <a href="#contact" aria-label="Samsonstech GitHub">GitHub</a>
+            <a href="#contact" aria-label="Samsonstech Instagram">Instagram</a>
+          </div>
         </div>
 
         <div className="tw-footer-col">
@@ -28,7 +34,7 @@ export default function Footer({ onReplayIntro }) {
           <a href="#pillars">Our Pillars</a>
           <a href="#solutions">Services Matrix</a>
           <a href="#process">How We Work</a>
-          <a href="#why-us">Why Samsonstech</a>
+          <a href="#guides">Buyer Guides</a>
         </div>
 
         <div className="tw-footer-col">

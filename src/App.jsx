@@ -11,6 +11,7 @@ import WordMarqueeSection from './components/WordMarqueeSection';
 import WhyChooseSection from './components/WhyChooseSection';
 import IndustriesSection from './components/IndustriesSection';
 import TestimonialsSection from './components/TestimonialsSection';
+import GuidesSection from './components/GuidesSection';
 import FaqSection from './components/FaqSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
@@ -44,6 +45,7 @@ export default function App() {
         <WhyChooseSection />
         <IndustriesSection />
         <TestimonialsSection />
+        <GuidesSection />
         <FaqSection />
         <ContactSection />
       </main>

@@ -161,56 +161,58 @@ export default function HeroSection({ introDone, onReplayIntro }) {
               </div>
             </div>
 
-            <div className="twh-card twh-serp">
-              <div className="twh-card-h">
-                <Zap size={14} />
-                <span>System Performance SLA</span>
+            <div className="twh-mobile-bento">
+              <div className="twh-card twh-serp">
+                <div className="twh-card-h">
+                  <Zap size={14} />
+                  <span>System Performance SLA</span>
+                </div>
+                <div className="twh-serp-list">
+                  <div className="twh-row r-a">
+                    <b>#2</b>
+                    <i />
+                  </div>
+                  <div className="twh-row r-b">
+                    <b>#3</b>
+                    <i />
+                  </div>
+                  <div className="twh-row is-you">
+                    <b>#1</b>
+                    <span>Samsonstech Core &middot; 99.98%</span>
+                  </div>
+                </div>
               </div>
-              <div className="twh-serp-list">
-                <div className="twh-row r-a">
-                  <b>#2</b>
-                  <i />
-                </div>
-                <div className="twh-row r-b">
-                  <b>#3</b>
-                  <i />
-                </div>
-                <div className="twh-row is-you">
-                  <b>#1</b>
-                  <span>Samsonstech Core &middot; 99.98%</span>
-                </div>
-              </div>
-            </div>
 
-            <div className="twh-card twh-chart">
-              <div className="twh-card-h">
-                <TrendingUp size={14} />
-                <span>Operational Efficiency</span>
+              <div className="twh-card twh-chart">
+                <div className="twh-card-h">
+                  <TrendingUp size={14} />
+                  <span>Operational Efficiency</span>
+                </div>
+                <svg className="twh-plot" viewBox="0 0 220 70" fill="none">
+                  <defs>
+                    <linearGradient id="twhArea" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#00c6ff" stopOpacity="0.38" />
+                      <stop offset="100%" stopColor="#0066ff" stopOpacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    className="ar"
+                    d="M0 62 C35 58, 60 44, 95 40 C130 36, 155 20, 212 8 L212 70 L0 70 Z"
+                  />
+                  <path className="ln" d="M0 62 C35 58, 60 44, 95 40 C130 36, 155 20, 212 8" />
+                  <circle className="pt" cx="212" cy="8" r="4.5" />
+                </svg>
+                <span className="twh-trend">+340% Faster Workflows</span>
               </div>
-              <svg className="twh-plot" viewBox="0 0 220 70" fill="none">
-                <defs>
-                  <linearGradient id="twhArea" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#00c6ff" stopOpacity="0.38" />
-                    <stop offset="100%" stopColor="#0066ff" stopOpacity="0" />
-                  </linearGradient>
-                </defs>
-                <path
-                  className="ar"
-                  d="M0 62 C35 58, 60 44, 95 40 C130 36, 155 20, 212 8 L212 70 L0 70 Z"
-                />
-                <path className="ln" d="M0 62 C35 58, 60 44, 95 40 C130 36, 155 20, 212 8" />
-                <circle className="pt" cx="212" cy="8" r="4.5" />
-              </svg>
-              <span className="twh-trend">+340% Faster Workflows</span>
-            </div>
 
-            <div className="twh-card twh-toast">
-              <span className="twh-tick">
-                <Check size={15} />
-              </span>
-              <div>
-                <strong>Sprint #12 Deployed</strong>
-                <small>Custom ERP &amp; API live in prod</small>
+              <div className="twh-card twh-toast">
+                <span className="twh-tick">
+                  <Check size={15} />
+                </span>
+                <div>
+                  <strong>Sprint #12 Deployed</strong>
+                  <small>Custom ERP &amp; API live in prod</small>
+                </div>
               </div>
             </div>
           </motion.div>

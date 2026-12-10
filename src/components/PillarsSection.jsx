@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Handshake, Headphones, Rocket, TrendingUp } from 'lucide-react';
-import pillarsBannerImg from '../../images and video/Samsonstech_Together_for_a_Lifetime_no_men.png';
 import { PILLARS } from '../data/landingData';
 
 const ICON_MAP = {
@@ -30,24 +29,6 @@ export default function PillarsSection() {
             One dedicated team for architecture, custom engineering, deployment, and lifetime care
             &mdash; so nothing ever falls through the cracks.
           </p>
-        </motion.div>
-
-        <motion.div
-          className="tw-pillars-banner"
-          initial={{ opacity: 0, scale: 0.97 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <img
-            src={pillarsBannerImg}
-            alt="Samsonstech — Together for a Lifetime: Build Innovative Solutions, Trusted Partnership, Lifetime Support, Grow Together"
-            loading="lazy"
-          />
-          <div className="tw-pillars-banner-bar">
-            <span>SAMSONSTECH PROMISE</span>
-            <p>From Day-One Blueprint to Multi-Year Enterprise Scale</p>
-          </div>
         </motion.div>
 
         <div className="tw-pillars-grid">

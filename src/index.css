@@ -442,6 +442,24 @@ textarea {
   filter: brightness(1.08);
 }
 
+.tw-mobile-header-cta {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #00c6ff, #0066ff);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(0, 114, 255, 0.35);
+}
+
+.twh-mobile-bento {
+  display: contents;
+}
+
 .tw-menu-toggle {
   display: none;
   align-items: center;
@@ -1465,6 +1483,12 @@ textarea {
   color: var(--tw-electric);
 }
 
+.twx-ideal-for {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--tw-muted-light);
+}
+
 .twx-service-main p {
   font-size: 0.96rem;
   color: var(--tw-slate);
@@ -1923,6 +1947,239 @@ textarea {
 }
 
 /* ==========================================================================
+   BUYER GUIDES & GLOBAL REACH (DARK #060912)
+   ========================================================================== */
+.tw-guides-section {
+  background:
+    radial-gradient(ellipse at 90% 0%, rgba(0, 118, 255, 0.14), transparent 46%),
+    #060912;
+  color: #ffffff;
+  padding: clamp(4.5rem, 7vw, 6.5rem) 0;
+}
+
+.tw-guides-section .tw-h2 {
+  color: #ffffff;
+}
+
+.tw-guides-section .tw-eyebrow-pill {
+  background: rgba(0, 198, 255, 0.12);
+  border-color: rgba(56, 189, 248, 0.28);
+  color: #7cc4ef;
+}
+
+.tw-guides-section .tw-lead-muted {
+  color: #a3aab9;
+}
+
+.tw-guides-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+  gap: 2.2rem;
+  align-items: end;
+  margin-bottom: 2.6rem;
+}
+
+.tw-guides-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 1.5rem;
+  align-items: stretch;
+  margin-bottom: 2.5rem;
+}
+
+.tw-guides-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.tw-guide-tab {
+  text-align: left;
+  padding: 1.1rem 1.25rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.tw-guide-tab:hover {
+  border-color: rgba(56, 189, 248, 0.35);
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.tw-guide-tab.active {
+  background: linear-gradient(135deg, rgba(0, 198, 255, 0.14), rgba(0, 102, 255, 0.2));
+  border-color: rgba(0, 198, 255, 0.55);
+  color: #ffffff;
+}
+
+.tw-guide-tag {
+  display: block;
+  font-family: var(--tw-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #7cc4ef;
+  margin-bottom: 0.35rem;
+}
+
+.tw-guide-tab strong {
+  display: block;
+  font-size: 0.96rem;
+  line-height: 1.4;
+}
+
+.tw-guide-detail {
+  padding: 2rem;
+  border-radius: 18px;
+  background: rgba(14, 21, 38, 0.9);
+  border: 1px solid rgba(56, 189, 248, 0.26);
+  display: flex;
+  flex-direction: column;
+}
+
+.tw-guide-detail-top {
+  margin-bottom: 0.9rem;
+}
+
+.tw-guide-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--tw-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(0, 198, 255, 0.14);
+  color: #7cc4ef;
+}
+
+.tw-guide-detail h3 {
+  font-size: 1.38rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 0.85rem;
+}
+
+.tw-guide-summary {
+  color: #cbd5e1;
+  font-size: 0.98rem;
+  line-height: 1.72;
+  margin-bottom: 1.4rem;
+}
+
+.tw-guide-takeaways {
+  padding: 1.15rem;
+  border-radius: 12px;
+  background: rgba(6, 10, 20, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 1.4rem;
+}
+
+.tw-guide-takeaways small {
+  display: block;
+  font-family: var(--tw-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--tw-cyan);
+  margin-bottom: 0.55rem;
+}
+
+.tw-guide-takeaways ul {
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.tw-guide-takeaways li {
+  position: relative;
+  padding-left: 1rem;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+
+.tw-guide-takeaways li::before {
+  content: '›';
+  position: absolute;
+  left: 0;
+  color: var(--tw-cyan);
+  font-weight: 700;
+}
+
+.tw-guide-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--tw-blue-l);
+}
+
+.tw-guide-cta:hover {
+  text-decoration: underline;
+}
+
+.tw-global-strip {
+  padding: 1.4rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  display: grid;
+  grid-template-columns: 0.75fr 1.25fr;
+  gap: 1.4rem;
+  align-items: center;
+}
+
+.tw-global-lead {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  color: var(--tw-cyan);
+}
+
+.tw-global-lead strong {
+  display: block;
+  color: #ffffff;
+  font-size: 1rem;
+}
+
+.tw-global-lead span {
+  display: block;
+  color: #94a3b8;
+  font-size: 0.84rem;
+}
+
+.tw-global-regions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+.tw-region-card {
+  padding: 0.85rem 0.9rem;
+  border-radius: 10px;
+  background: rgba(6, 10, 20, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.16);
+}
+
+.tw-region-card strong {
+  display: block;
+  font-size: 0.86rem;
+  color: #ffffff;
+  margin-bottom: 2px;
+}
+
+.tw-region-card small {
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: #94a3b8;
+}
+
+/* ==========================================================================
    FAQ ACCORDION (#twFaqIsolated2026 ON WHITE)
    ========================================================================== */
 .tw-faq-section {
@@ -2199,6 +2456,29 @@ textarea {
   max-width: 34ch;
 }
 
+.tw-footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.1rem;
+}
+
+.tw-footer-socials a {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.tw-footer-socials a:hover {
+  border-color: var(--tw-cyan);
+  color: var(--tw-cyan);
+}
+
 .tw-footer-col {
   display: grid;
   align-content: start;
@@ -2379,8 +2659,14 @@ textarea {
   .twh-grid,
   .twx-header,
   .tw-industries-layout,
+  .tw-guides-head,
+  .tw-guides-grid,
+  .tw-global-strip,
   .twcf-grid {
     grid-template-columns: 1fr;
+  }
+  .tw-global-regions {
+    grid-template-columns: repeat(2, 1fr);
   }
   .twh-visual {
     height: 410px;
@@ -2399,69 +2685,368 @@ textarea {
 }
 
 @media (max-width: 768px) {
+  .tw-container {
+    width: calc(100% - 2rem);
+  }
+  .tw-nav-inner {
+    height: 68px;
+  }
+  .tw-brand-wordmark {
+    font-size: 1.2rem;
+  }
   .tw-nav-actions .tw-btn-ghost-sm,
   .tw-nav-actions .tw-btn-cta-sm {
     display: none;
   }
+  .tw-mobile-header-cta {
+    display: inline-flex;
+  }
+
+  /* Hero Mobile Layout */
+  .twh-hero {
+    min-height: 0;
+  }
+  .twh-wrap {
+    padding: 14px 16px 34px;
+  }
   .twh-top {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 10px;
+    padding-bottom: 10px;
+  }
+  .twh-eyebrow {
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+  }
+  .twh-lifetime-tag {
+    display: none;
+  }
+  .twh-grid {
+    padding-top: 22px;
+    gap: 26px;
+  }
+  .twh-title {
+    font-size: clamp(2.15rem, 9vw, 2.9rem);
+    line-height: 1.07;
+    margin-bottom: 14px;
+  }
+  .twh-lead {
+    font-size: 15.5px;
+    line-height: 1.65;
+    margin-bottom: 22px;
   }
   .twh-btns {
     flex-direction: column;
     align-items: stretch;
+    gap: 10px;
   }
   .twh-btn {
     width: 100%;
+    min-height: 48px;
   }
   .twh-work {
     justify-content: center;
+    margin: 4px 0 0;
   }
+
+  /* Clean Non-Overlapping Mobile Hero Dashboard Stack */
   .twh-visual {
-    height: 360px;
+    height: auto;
+    max-width: 100%;
+    display: grid;
+    gap: 12px;
   }
   .twh-browser {
-    top: 12%;
-    left: 4%;
-    right: 4%;
-    bottom: 14%;
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    height: 235px;
   }
-  .twh-serp { width: 64%; }
-  .twh-chart { width: 55%; }
-  .twh-toast { width: 58%; bottom: 6%; }
-  .tw-trust-grid,
+  .twh-p-hero {
+    grid-template-columns: 1fr 1.05fr;
+    padding: 12px;
+    gap: 10px;
+  }
+  .twh-mini-stat {
+    padding: 8px;
+  }
+  .twh-mini-stat strong {
+    font-size: 11.5px;
+  }
+  .twh-mobile-bento {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .twh-card {
+    position: relative;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    padding: 12px;
+    animation: none !important;
+  }
+  .twh-card-h {
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+  .twh-serp-list {
+    height: 92px;
+  }
+  .twh-row {
+    height: 26px;
+    padding: 0 7px;
+  }
+  .twh-row.is-you span {
+    font-size: 10.5px;
+  }
+  .twh-plot {
+    height: 54px;
+  }
+  .twh-trend {
+    font-size: 11px;
+  }
+  .twh-toast {
+    grid-column: 1 / -1;
+    padding: 11px 14px;
+  }
+
+  /* Trust Strip 2x2 Grid */
+  .tw-trust-strip {
+    padding: 1.35rem 0;
+  }
+  .tw-trust-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+  .tw-trust-item {
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 0.85rem;
+    border-radius: 12px;
+    background: #f8fbff;
+    border: 1px solid var(--tw-border-light);
+  }
+  .tw-trust-item h3 {
+    font-size: 0.94rem;
+  }
+  .tw-trust-item p {
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+
+  /* Section Spacing & Cards */
+  .tw-pillars-section,
+  .tw-matrix-section,
+  .tw-process-redesign,
+  .tw-choose-blue-white,
+  .tw-industries-dark,
+  .tw-testimonials-section,
+  .tw-guides-section,
+  .tw-faq-section {
+    padding: 3.4rem 0;
+  }
+  .tw-guides-head {
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+  }
+  .tw-guide-detail {
+    padding: 1.35rem;
+  }
+  .tw-guide-detail h3 {
+    font-size: 1.18rem;
+  }
+  .tw-global-regions {
+    grid-template-columns: 1fr;
+  }
+  .tw-faq-section {
+    padding-inline: 1rem;
+  }
+  .tw-section-head {
+    margin-bottom: 2rem;
+  }
+  .tw-h2,
+  .tw-h2-light,
+  .tw-h2-white {
+    font-size: clamp(1.7rem, 7.2vw, 2.25rem);
+    line-height: 1.1;
+  }
+  .tw-lead-muted,
+  .twx-intro,
+  .tw-pr-sub,
+  .tw-ind-sub {
+    font-size: 0.96rem;
+    line-height: 1.65;
+  }
+  .tw-pillars-banner {
+    margin-bottom: 1.75rem;
+    border-radius: 16px;
+  }
+  .tw-pillars-banner-bar {
+    padding: 0.8rem 1rem;
+  }
   .tw-pillars-grid,
   .tw-pr-grid,
   .tw-choose-grid,
-  .tw-testimonials-grid,
   .tw-ind-highlights,
   .twcf-row,
   .tw-footer-grid {
     grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+  .tw-pillar-card,
+  .tw-pr-card,
+  .tw-choose-card {
+    padding: 1.35rem 1.25rem;
+  }
+
+  /* Services Matrix Mobile Cards */
+  .twx-bg-word {
+    font-size: 4.5rem;
+    top: 16px;
+  }
+  .twx-header {
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+  }
+  .twx-list {
+    border-top: none;
+    display: grid;
+    gap: 0.9rem;
   }
   .twx-service {
-    grid-template-columns: 44px minmax(0, 1fr);
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 0.85rem;
+    padding: 1.25rem 1.1rem;
+    border: 1px solid var(--tw-border-light);
+    background: #f9fcff;
+    border-radius: 14px;
+  }
+  .twx-service:hover .twx-service-main {
+    transform: none;
+  }
+  .twx-service-main h3 {
+    font-size: 1.16rem;
+  }
+  .twx-service-main p {
+    font-size: 0.9rem;
+    margin-bottom: 0.75rem;
+  }
+  .twx-service-links {
+    gap: 0.5rem 1rem;
   }
   .twx-service-cta {
     display: none;
   }
-  .tw-contact-float {
-    right: 14px;
-    bottom: 14px;
+
+  /* Horizontal Swipeable Industry Pills */
+  .tw-ind-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-inline: -0.25rem;
+    padding-inline: 0.25rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
-  .tw-float-btn span {
+  .tw-ind-tabs::-webkit-scrollbar {
     display: none;
   }
+  .tw-ind-tab {
+    flex-shrink: 0;
+    padding: 0.6rem 1rem;
+    font-size: 0.84rem;
+  }
+  .tw-ind-panel {
+    padding: 1.35rem;
+    border-radius: 16px;
+  }
+  .tw-ind-panel h3 {
+    font-size: 1.22rem;
+  }
+
+  /* Horizontal Snap-Scroll Testimonials Carousel on Mobile */
+  .tw-testimonials-grid {
+    display: flex;
+    overflow-x: auto;
+    gap: 0.9rem;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 0.5rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tw-testimonials-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .tw-testimonial-card {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+    padding: 1.4rem;
+  }
+
+  /* FAQ & Contact Mobile Polish */
+  .tw-faq-q {
+    padding: 1.05rem 1.1rem;
+    font-size: 0.98rem;
+  }
+  .tw-faq-a {
+    padding: 0 1.1rem 1.1rem;
+    font-size: 0.92rem;
+  }
+  .twcf-cta {
+    padding: 3rem 0 2.2rem;
+    gap: 1.25rem;
+  }
+  .twcf-form-section {
+    padding: 2.2rem 0 3.2rem;
+  }
+  .twcf-form {
+    padding: 1.35rem;
+  }
+  .twcf-chips {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .twcf-chip {
+    text-align: center;
+    padding: 0.55rem 0.5rem;
+  }
+
+  /* Compact Floating Dock on Mobile */
+  .tw-contact-float {
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    flex-direction: row;
+    gap: 8px;
+  }
   .tw-float-btn {
-    width: 48px;
-    height: 48px;
+    min-height: 42px;
+    height: 42px;
+    padding: 0 14px;
+    font-size: 12.5px;
+  }
+  .tw-float-dark span {
+    display: none;
+  }
+  .tw-float-dark {
+    width: 42px;
     padding: 0;
   }
+
+  /* Mobile Splashscreen Safe-Area Controls */
   .splash-controls {
     flex-direction: column;
     align-items: stretch;
-    bottom: 1rem;
+    gap: 0.75rem;
+    bottom: max(1.1rem, env(safe-area-inset-bottom));
   }
   .splash-status,
   .splash-actions {

@@ -47,6 +47,7 @@ export default function SolutionsSection() {
                 <div className="twx-title-row">
                   <h3>{srv.title}</h3>
                   <span className="twx-tag">{srv.tag}</span>
+                  {srv.idealFor && <span className="twx-ideal-for">Ideal for: {srv.idealFor}</span>}
                 </div>
                 <p>{srv.description}</p>
                 <div className="twx-service-links">
